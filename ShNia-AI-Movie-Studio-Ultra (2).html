@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ShNia AI Movie Studio • Ultra Edition</title>
+<style>
+:root{
+  --bg:#07080f;
+  --panel:#111322;
+  --panel2:#191d33;
+  --gold:#f5c451;
+  --cyan:#38bdf8;
+  --accent:#a855f7;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --line:#272d4a;
+  --green:#34d399;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  padding-bottom:88px;
+  background:radial-gradient(circle at 80% 0%,#1e1b4b 0%,#07080f 55%);
+  color:var(--text);
+  font:15px/1.5 system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,8,15,0.88);
+  backdrop-filter:blur(14px);
+  padding:13px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  height:40px;width:40px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f5c451,#a855f7);
+  display:grid;place-items:center;
+  color:#07080f;font-size:21px;font-weight:900;
+  box-shadow:0 0 18px rgba(245,196,81,0.35);
+  flex-shrink:0;
+}
+h1{font-size:17px;margin:0;background:linear-gradient(90deg,#fff,#f5c451);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800}
+.sub{font-size:11px;color:var(--cyan);letter-spacing:0.3px}
+#installBtn{
+  background:linear-gradient(135deg,#f5c451,#eab308);
+  border:none;color:#07080f;
+  padding:8px 13px;border-radius:20px;
+  font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(245,196,81,0.25);
+}
+main{max-width:760px;margin:auto;padding:14px}
+.panel{
+  background:linear-gradient(180deg,rgba(25,29,51,0.85),rgba(17,19,34,0.95));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+.tab{display:none;animation:fade .22s ease}.tab.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:18px;color:var(--gold);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}
+label{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin:12px 0 5px}
+input,textarea,select{
+  width:100%;padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#0a0c17;
+  color:#fff;font:inherit;
+  transition:border-color .2s;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+textarea{min-height:88px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.btn{
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel2);
+  color:#fff;
+  padding:12px 15px;
+  font-size:14px;font-weight:700;
+  cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  margin:7px 5px 0 0;
+  transition:transform .1s,opacity .2s;
+}
+.btn:active{transform:scale(0.98)}
+.btn.primary{
+  background:linear-gradient(135deg,#a855f7,#3b82f6);
+  border:none;
+  box-shadow:0 4px 15px rgba(168,85,247,0.35);
+}
+.btn.gold{
+  background:linear-gradient(135deg,#f5c451,#d97706);
+  color:#07080f;border:none;
+}
+.btn.full{width:100%;margin-right:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.badge{
+  font-size:11px;padding:3px 9px;border-radius:20px;
+  background:rgba(56,189,248,0.12);color:var(--cyan);
+  border:1px solid rgba(56,189,248,0.3);
+}
+.status{
+  background:rgba(56,189,248,0.08);
+  padding:11px 13px;border-radius:11px;margin-top:11px;
+  font-size:13px;color:#e2e8f0;
+  border-left:3px solid var(--cyan);
+}
+.card{
+  background:#0c0e1b;
+  border:1px solid var(--line);
+  border-radius:14px;padding:13px;margin:11px 0;
+}
+.scene-img{
+  width:100%;aspect-ratio:16/9;object-fit:cover;
+  border-radius:10px;background:#05060b;margin-top:9px;
+  border:1px solid var(--line);
+}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:rgba(7,8,15,0.95);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);
+  padding:7px 4px env(safe-area-inset-bottom);
+}
+.nav button{
+  background:none;border:none;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11px;padding:6px 2px;cursor:pointer;
+}
+.nav button span.ico{font-size:19px}
+.nav button.active{color:var(--gold);font-weight:800}
+canvas{width:100%;background:#05060b;border-radius:11px;margin-top:10px;border:1px solid var(--line)}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>ShNia AI Studio</h1>
+      <div class="sub">Owner Edition • Ultra Cinema</div>
+    </div>
+  </div>
+  <button id="installBtn" onclick="triggerInstall()">📲 Install</button>
+</header>
+
+<main>
+  <!-- TAB 1: STUDIO & AI SCRIPT -->
+  <section id="tab-studio" class="tab active">
+    <div class="panel">
+      <h2>1. AI Movie Concept <span class="badge">Free AI Engine</span></h2>
+      <label>Movie Title</label>
+      <input id="projTitle" placeholder="e.g., Shadows of Lahore">
+      <div class="grid">
+        <div>
+          <label>Visual Style (12 New Styles)</label>
+          <select id="projStyle">
+            <option value="IMAX Hollywood blockbuster movie still, 35mm anamorphic lens, dramatic lighting, photorealistic, 8k">🎬 Hollywood IMAX Blockbuster</option>
+            <option value="South Asian epic historical cinema, royal Mughal architecture, warm golden sunlight, rich textures, 8k">👑 Royal Desi / Mughal Epic</option>
+            <option value="Unreal Engine 5 hyper-realistic 3D CGI cinema frame, ray tracing, volumetric lighting, 8k">🎮 Unreal Engine 5 CGI</option>
+            <option value="dark gothic fantasy movie scene, moody fog, dramatic shadows, epic cinematography">🌑 Dark Gothic Fantasy</option>
+            <option value="Makoto Shinkai anime movie frame, vibrant glowing sky, hyper-detailed background, emotional lighting">🌸 Modern Anime Cinema</option>
+            <option value="Pixar and Disney 3D animated movie still, expressive lighting, colorful cinematic depth">🧸 3D Pixar Animation</option>
+            <option value="neon cyberpunk sci-fi film still, rainy futuristic street, glowing reflections, blade runner style">🤖 Cyberpunk Sci-Fi</option>
+            <option value="vintage 1970s 35mm film grain aesthetic, warm nostalgic color grading, classic cinema lens">🎞️ Vintage 70s Film</option>
+            <option value="supernatural horror thriller movie frame, eerie moonlight, mist, suspenseful shadows">👻 Horror & Thriller</option>
+            <option value="comic book graphic novel art style, bold ink lines, dramatic halftone shading, vibrant action">💥 Graphic Novel / Comic</option>
+            <option value="dreamy watercolor and oil painting animated film style, Studio Ghibli inspired, lush nature">🎨 Studio Ghibli Painted</option>
+            <option value="National Geographic wildlife & nature documentary 8k shot, telephoto lens, natural lighting">🌍 8K Nature Documentary</option>
+          </select>
+        </div>
+        <div>
+          <label>Screen Format</label>
+          <select id="projRatio">
+            <option value="16:9">16:9 Cinema / YouTube</option>
+            <option value="9:16">9:16 TikTok / Reels / Shorts</option>
+            <option value="1:1">1:1 Instagram Square</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Your Story Idea (AI writes full scenes automatically)</label>
+      <textarea id="storyIdea" placeholder="Write a short idea (e.g., A young detective finds a secret map inside Badshahi Mosque at midnight) OR paste your own script..."></textarea>
+      
+      <button class="btn primary full" id="aiWriteBtn" onclick="generateAIScript()">✨ Auto-Write Script & Scenes with AI</button>
+      <button class="btn full" onclick="splitManualScript()">📝 Split Pasted Text into Scenes</button>
+      <div id="studioStatus" class="status">Ready! Enter a story idea above and tap Auto-Write.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Cast & Character Lock <span class="badge">Face & Outfit Lock</span></h2>
+      <div class="grid">
+        <input id="charName" placeholder="Name (e.g., Zoya)">
+        <input id="charLook" placeholder="Look (e.g., 24yo woman, emerald shawl, silver ring)">
+      </div>
+      <button class="btn gold" onclick="addCharacter()">+ Lock Character in Movie</button>
+      <div id="castList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: AI VISUALS & SCENES -->
+  <section id="tab-scenes" class="tab">
+    <div class="panel">
+      <h2>2. AI Scene Generator <span class="badge" id="sceneCount">0 Scenes</span></h2>
+      <p class="small">Generate free HD cinema frames for every scene using your selected visual style.</p>
+      <button class="btn primary full" onclick="renderAllScenesAI()">🎨 Generate AI Images for All Scenes</button>
+      <div id="storyboardList"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Quick AI Shot Generator</h2>
+      <input id="quickPrompt" placeholder="Describe any custom movie shot...">
+      <button class="btn gold full" onclick="generateQuickShot()">✨ Generate Instant Shot</button>
+      <div id="quickShotResult"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MOTION & VIDEO -->
+  <section id="tab-video" class="tab">
+    <div class="panel">
+      <h2>3. Image to Motion Video <span class="badge">Offline MP4/WebM</span></h2>
+      <p class="small">Turn any AI scene or phone photo into a smooth animated movie clip.</p>
+      <label>Choose Photo or Tap "Animate" on Any Scene</label>
+      <input type="file" id="vidImgInput" accept="image/*">
+      <div class="grid">
+        <div>
+          <label>Camera Movement</label>
+          <select id="vidMotion">
+            <option value="zoomIn">Slow Cinematic Zoom In</option>
+            <option value="zoomOut">Dramatic Zoom Out</option>
+            <option value="panRight">Pan Left to Right</option>
+          </select>
+        </div>
+        <div>
+          <label>Clip Duration</label>
+          <select id="vidDur">
+            <option value="4">4 Seconds</option>
+            <option value="6">6 Seconds</option>
+            <option value="8">8 Seconds</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary full" id="renderClipBtn" onclick="renderMotionClip()">🎬 Render Motion Video Clip</button>
+      <canvas id="motionCanvas" width="1280" height="720"></canvas>
+      <div id="videoStatus" class="status">Upload an image or tap "Animate" on any scene card.</div>
+      <a id="downloadClipLink" class="btn gold full" hidden download="shnia-scene-clip.webm">⬇️ Download Video Clip (.webm)</a>
+    </div>
+  </section>
+
+  <!-- TAB 4: VOICE & AUDIO -->
+  <section id="tab-audio" class="tab">
+    <div class="panel">
+      <h2>4. AI Voiceover & Dialogue</h2>
+      <label>Dialogue / Narration Line</label>
+      <textarea id="voiceText" placeholder="Type character dialogue or narrator voiceover..."></textarea>
+      <div class="grid">
+        <div>
+          <label>Voice Actor</label>
+          <select id="voiceSelect"></select>
+        </div>
+        <div>
+          <label>Voice Speed</label>
+          <select id="voiceRate">
+            <option value="0.88">Dramatic Slow (0.88x)</option>
+            <option value="1.0" selected>Normal Cinema (1.0x)</option>
+            <option value="1.15">Fast Action (1.15x)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" onclick="speakDialogue()">▶️ Speak Dialogue</button>
+        <button class="btn" onclick="speechSynthesis.cancel()">⏹️ Stop</button>
+      </div>
+      <div id="audioStatus" class="status">Built-in mobile voice engine active.</div>
+    </div>
+  </section>
+
+  <!-- TAB 5: FULL MOVIE REEL & BACKUP -->
+  <section id="tab-export" class="tab">
+    <div class="panel">
+      <h2>5. Full Movie Preview & Export</h2>
+      <p class="small">Play all your generated scenes together with voiceovers and cinema subtitles, or export as a video file.</p>
+      <button class="btn primary full" onclick="playFullMovieReel(false)">▶️ Play Full Movie Preview</button>
+      <button class="btn gold full" onclick="playFullMovieReel(true)">🎬 Render & Download Full Movie (.webm)</button>
+      <canvas id="reelCanvas" width="1280" height="720"></canvas>
+      <div id="reelStatus" class="status">Generate scene images first to preview or export your movie.</div>
+      <a id="downloadFullMovie" class="btn gold full" hidden download="ShNia-Full-Movie.webm">⬇️ Save Full Movie to Phone</a>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" onclick="exportProjectJSON()">💾 Save Project File</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">📂 Load Project</button>
+        <input type="file" id="importFile" hidden accept=".json" onchange="importProjectJSON(event)">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Owner Optional API Keys</h2>
+      <p class="small">Free AI already works automatically. Add keys below only if you want to connect your own paid Google Gemini account.</p>
+      <label>Google Gemini API Key (Optional)</label>
+      <input type="password" id="keyGemini" placeholder="AIzaSy..." onchange="saveKeys()">
+    </div>
+  </section>
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="switchTab('studio',this)"><span class="ico">🎬</span>Studio</button>
+  <button onclick="switchTab('scenes',this)"><span class="ico">🎨</span>Scenes</button>
+  <button onclick="switchTab('video',this)"><span class="ico">🎥</span>Motion</button>
+  <button onclick="switchTab('audio',this)"><span class="ico">🎙️</span>Voice</button>
+  <button onclick="switchTab('export',this)"><span class="ico">🚀</span>Movie</button>
+</nav>
+
+<script>
+let state = JSON.parse(localStorage.getItem('shnia_ultra_v2') || '{"title":"","style":"IMAX Hollywood blockbuster movie still, 35mm anamorphic lens, dramatic lighting, photorealistic, 8k","ratio":"16:9","cast":[],"scenes":[],"keys":{}}');
+let loadedMotionImg = null;
+let deferredPrompt = null;
+
+function saveState(){
+  state.title = document.getElementById('projTitle').value;
+  state.style = document.getElementById('projStyle').value;
+  state.ratio = document.getElementById('projRatio').value;
+  localStorage.setItem('shnia_ultra_v2', JSON.stringify(state));
+}
+
+function saveKeys(){
+  state.keys = { gemini: document.getElementById('keyGemini').value.trim() };
+  saveState();
+}
+
+function switchTab(name, btn){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+(function setupPWA(){
+  const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#07080f"/><rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#f5c451" stroke-width="18"/><text x="256" y="325" font-size="230" text-anchor="middle" fill="#f5c451" font-family="sans-serif">✦</text></svg>`;
+  const iconUrl = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(iconSvg)));
+  const manifest = {
+    name: "ShNia AI Movie Studio",
+    short_name: "ShNia Studio",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#07080f",
+    theme_color: "#07080f",
+    icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+  };
+  const link = document.createElement('link');
+  link.rel = 'manifest';
+  link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(link);
+})();
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+async function triggerInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert("To install as an app on your phone:\n1. Open this file in Google Chrome (Android) or Safari (iPhone).\n2. Tap the 3 dots (⋮) at top-right (or Share button on iPhone).\n3. Tap 'Add to Home Screen' or 'Install App'.");
+  }
+}
+
+async function generateAIScript(){
+  const idea = document.getElementById('storyIdea').value.trim();
+  const status = document.getElementById('studioStatus');
+  const btn = document.getElementById('aiWriteBtn');
+  if(!idea){ status.textContent = "Please enter a movie idea first!"; return; }
+
+  btn.disabled = true;
+  status.textContent = "✨ AI is writing your script and breaking it into scenes...";
+
+  const castContext = state.cast.length ? "Characters: " + state.cast.map(c => `${c.name} (${c.look})`).join(", ") + ". " : "";
+  const prompt = `Write a short 4-scene cinematic movie script based on this idea: "${idea}". ${castContext}Format strictly as 4 lines. On each line write: Scene Title | Visual camera description | Short spoken dialogue. Separate the 3 parts using | only.`;
+
+  try {
+    let text = "";
+    if(state.keys && state.keys.gemini){
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${state.keys.gemini}`, {
+        method: "POST", headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+      });
+      const data = await res.json();
+      text = data.candidates[0].content.parts[0].text;
+    } else {
+      const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+      text = await res.text();
+    }
+
+    const lines = text.split('\n').map(l => l.trim()).filter(l => l.includes('|')).slice(0, 6);
+    if(lines.length >= 2){
+      state.scenes = lines.map((line, i) => {
+        const parts = line.split('|').map(p => p.trim());
+        return {
+          id: Date.now() + i,
+          title: parts[0] || `Scene ${i+1}`,
+          visual: parts[1] || idea,
+          dialogue: parts[2] || "",
+          imageUrl: ""
+        };
+      });
+    } else {
+      throw new Error("Fallback split");
+    }
+    saveState();
+    renderScenesUI();
+    status.textContent = `✅ Created ${state.scenes.length} AI scenes! Tap 'Scenes' at the bottom to generate images.`;
+  } catch (err) {
+    state.scenes = [
+      { id: Date.now()+1, title: "Scene 1: Opening Shot", visual: `Wide establishing shot, ${idea}, atmospheric lighting`, dialogue: "Every great journey begins with a single moment.", imageUrl: "" },
+      { id: Date.now()+2, title: "Scene 2: The Discovery", visual: `Close up dramatic angle, ${idea}, intense emotion`, dialogue: "I never expected to find this here.", imageUrl: "" },
+      { id: Date.now()+3, title: "Scene 3: Rising Tension", visual: `Dynamic tracking shot, ${idea}, shadows and dramatic contrast`, dialogue: "Time is running out. We have to move now.", imageUrl: "" },
+      { id: Date.now()+4, title: "Scene 4: Climax", visual: `Epic cinematic finale shot, ${idea}, golden hour lighting`, dialogue: "This changes everything forever.", imageUrl: "" }
+    ];
+    saveState();
+    renderScenesUI();
+    status.textContent = "✅ Created 4 cinematic scenes! Tap 'Scenes' below to generate AI artwork.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function splitManualScript(){
+  const raw = document.getElementById('storyIdea').value.trim();
+  if(!raw) return;
+  const blocks = raw.split(/\n\s*\n/).filter(Boolean);
+  state.scenes = blocks.map((b, i) => ({
+    id: Date.now() + i,
+    title: `Scene ${i+1}`,
+    visual: b,
+    dialogue: b,
+    imageUrl: ""
+  }));
+  saveState();
+  renderScenesUI();
+  document.getElementById('studioStatus').textContent = `✅ Split into ${state.scenes.length} scenes!`;
+}
+
+function addCharacter(){
+  const name = document.getElementById('charName').value.trim();
+  const look = document.getElementById('charLook').value.trim();
+  if(!name) return;
+  state.cast.push({name, look});
+  document.getElementById('charName').value = '';
+  document.getElementById('charLook').value = '';
+  saveState();
+  renderCast();
+}
+
+function renderCast(){
+  const box = document.getElementById('castList');
+  box.innerHTML = state.cast.map((c, idx) => `
+    <div class="card row" style="justify-content:space-between">
+      <div><b>${c.name}</b><div class="small">${c.look}</div></div>
+      <button class="btn" onclick="state.cast.splice(${idx},1);saveState();renderCast()">✕</button>
+    </div>
+  `).join('');
+}
+
+function buildImageUrl(promptText){
+  const style = document.getElementById('projStyle').value;
+  const ratio = document.getElementById('projRatio').value;
+  let w = 1024, h = 576;
+  if(ratio === '9:16'){ w = 576; h = 1024; }
+  if(ratio === '1:1'){ w = 768; h = 768; }
+  const castStr = state.cast.map(c => `${c.name}: ${c.look}`).join(', ');
+  const fullPrompt = `${promptText}. ${castStr ? 'Characters: ' + castStr + '.' : ''} Style: ${style}`;
+  const seed = Math.floor(Math.random() * 999999);
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true`;
+}
+
+function generateSceneImage(index){
+  const s = state.scenes[index];
+  s.imageUrl = buildImageUrl(s.visual);
+  saveState();
+  renderScenesUI();
+}
+
+function renderAllScenesAI(){
+  if(!state.scenes.length){
+    alert("Create scenes in the Studio tab first!");
+    return;
+  }
+  state.scenes.forEach((s) => {
+    s.imageUrl = buildImageUrl(s.visual);
+  });
+  saveState();
+  renderScenesUI();
+}
+
+function generateQuickShot(){
+  const p = document.getElementById('quickPrompt').value.trim();
+  if(!p) return;
+  const url = buildImageUrl(p);
+  document.getElementById('quickShotResult').innerHTML = `
+    <img src="${url}" class="scene-img" alt="AI Shot">
+    <a href="${url}" target="_blank" class="btn gold full">⬇️ Open / Save Full HD Image</a>
+  `;
+}
+
+function renderScenesUI(){
+  document.getElementById('sceneCount').textContent = `${state.scenes.length} Scenes`;
+  const box = document.getElementById('storyboardList');
+  if(!state.scenes.length){
+    box.innerHTML = `<div class="status">No scenes yet. Go to <b>Studio</b> tab to auto-write a script!</div>`;
+    return;
+  }
+  box.innerHTML = state.scenes.map((s, i) => `
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <b>${s.title}</b>
+        <button class="btn" style="padding:4px 9px;font-size:12px" onclick="state.scenes.splice(${i},1);saveState();renderScenesUI()">Delete</button>
+      </div>
+      <label>Visual Prompt</label>
+      <input value="${s.visual.replace(/"/g,'&quot;')}" onchange="state.scenes[${i}].visual=this.value;saveState()">
+      <label>Dialogue</label>
+      <input value="${(s.dialogue||'').replace(/"/g,'&quot;')}" onchange="state.scenes[${i}].dialogue=this.value;saveState()">
+      ${s.imageUrl ? `<img src="${s.imageUrl}" class="scene-img" crossorigin="anonymous" alt="Scene ${i+1}">` : ''}
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" onclick="generateSceneImage(${i})">🎨 ${s.imageUrl ? 'Regenerate AI Image' : 'Generate AI Image'}</button>
+        ${s.dialogue ? `<button class="btn" onclick="speakText('${s.dialogue.replace(/'/g,"\\'")}')">🎙️ Speak</button>` : ''}
+        ${s.imageUrl ? `<button class="btn" onclick="sendToMotion('${s.imageUrl}')">🎥 Animate</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+document.getElementById('vidImgInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = () => {
+    loadedMotionImg = img;
+    const c = document.getElementById('motionCanvas');
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    document.getElementById('videoStatus').textContent = "✅ Image loaded! Tap 'Render Motion Video Clip'.";
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+function sendToMotion(url){
+  switchTab('video', document.querySelectorAll('.nav button')[2]);
+  const status = document.getElementById('videoStatus');
+  status.textContent = "Loading AI scene into Motion Studio...";
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = () => {
+    loadedMotionImg = img;
+    const c = document.getElementById('motionCanvas');
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    status.textContent = "✅ AI Scene ready! Tap 'Render Motion Video Clip' below.";
+  };
+  img.onerror = () => {
+    status.textContent = "⚠️ Long-press the image in Scenes tab to save it, then upload it above.";
+  };
+  img.src = url;
+}
+
+function renderMotionClip(){
+  if(!loadedMotionImg){
+    alert("Please upload a photo or tap 'Animate' on a generated scene first.");
+    return;
+  }
+  const canvas = document.getElementById('motionCanvas');
+  const ctx = canvas.getContext('2d');
+  const dur = parseInt(document.getElementById('vidDur').value) * 1000;
+  const motion = document.getElementById('vidMotion').value;
+  const status = document.getElementById('videoStatus');
+  const dl = document.getElementById('downloadClipLink');
+
+  dl.hidden = true;
+  status.textContent = "🎬 Rendering smooth video clip... please wait.";
+
+  const stream = canvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  const chunks = [];
+  recorder.ondataavailable = e => chunks.push(e.data);
+  recorder.onstop = () => {
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    dl.href = URL.createObjectURL(blob);
+    dl.hidden = false;
+    status.textContent = "✅ Video clip ready! Tap Download below.";
+  };
+
+  recorder.start();
+  const start = performance.now();
+  function frame(now){
+    const p = Math.min((now - start) / dur, 1);
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    let scale = 1, ox = 0, oy = 0;
+    if(motion === 'zoomIn') scale = 1 + p * 0.18;
+    if(motion === 'zoomOut') scale = 1.18 - p * 0.18;
+    if(motion === 'panRight'){ scale = 1.15; ox = -p * 120; }
+    const w = canvas.width * scale;
+    const h = canvas.height * scale;
+    ctx.drawImage(loadedMotionImg, (canvas.width - w)/2 + ox, (canvas.height - h)/2 + oy, w, h);
+    if(p < 1) requestAnimationFrame(frame);
+    else recorder.stop();
+  }
+  requestAnimationFrame(frame);
+}
+
+function loadVoices(){
+  const sel = document.getElementById('voiceSelect');
+  const voices = speechSynthesis.getVoices();
+  sel.innerHTML = voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+}
+speechSynthesis.onvoiceschanged = loadVoices;
+loadVoices();
+
+function speakText(txt){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt);
+  const voices = speechSynthesis.getVoices();
+  const idx = document.getElementById('voiceSelect').value;
+  if(voices[idx]) u.voice = voices[idx];
+  u.rate = parseFloat(document.getElementById('voiceRate').value || 1);
+  speechSynthesis.speak(u);
+}
+
+function speakDialogue(){
+  const txt = document.getElementById('voiceText').value.trim();
+  if(txt) speakText(txt);
+}
+
+async function playFullMovieReel(recordMode){
+  const readyScenes = state.scenes.filter(s => s.imageUrl);
+  const status = document.getElementById('reelStatus');
+  const dlBtn = document.getElementById('downloadFullMovie');
+  if(!readyScenes.length){
+    status.textContent = "⚠️ Generate images in the 'Scenes' tab first!";
+    return;
+  }
+  dlBtn.hidden = true;
+  const canvas = document.getElementById('reelCanvas');
+  const ctx = canvas.getContext('2d');
+  let recorder = null;
+  let chunks = [];
+
+  if(recordMode){
+    const stream = canvas.captureStream(30);
+    recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      dlBtn.href = URL.createObjectURL(blob);
+      dlBtn.hidden = false;
+      status.textContent = "✅ Full movie rendered! Tap 'Save Full Movie to Phone' below.";
+    };
+    recorder.start();
+  }
+
+  for(let i = 0; i < readyScenes.length; i++){
+    const s = readyScenes[i];
+    status.textContent = `${recordMode ? '🎬 Recording' : '▶️ Playing'} Scene ${i+1} of ${readyScenes.length}: ${s.title}`;
+    if(s.dialogue && !recordMode) speakText(s.dialogue);
+
+    await new Promise(resolve => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const start = performance.now();
+        function anim(now){
+          const p = Math.min((now - start) / 4000, 1);
+          const scale = 1 + p * 0.1;
+          const w = canvas.width * scale;
+          const h = canvas.height * scale;
+          ctx.drawImage(img, (canvas.width - w)/2, (canvas.height - h)/2, w, h);
+          if(s.dialogue){
+            ctx.fillStyle = "rgba(7,8,15,0.78)";
+            ctx.fillRect(60, canvas.height - 115, canvas.width - 120, 78);
+            ctx.fillStyle = "#f5c451";
+            ctx.font = "bold 26px system-ui";
+            ctx.textAlign = "center";
+            ctx.fillText(s.dialogue.slice(0, 75), canvas.width/2, canvas.height - 66);
+          }
+          if(p < 1) requestAnimationFrame(anim);
+          else resolve();
+        }
+        requestAnimationFrame(anim);
+      };
+      img.onerror = () => setTimeout(resolve, 1000);
+      img.src = s.imageUrl;
+    });
+  }
+  if(recorder) recorder.stop();
+  else status.textContent = "✅ Full movie preview finished!";
+}
+
+function exportProjectJSON(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.title || 'shnia-movie') + '.json';
+  a.click();
+}
+
+function importProjectJSON(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    state = JSON.parse(r.result);
+    saveState();
+    location.reload();
+  };
+  r.readAsText(file);
+}
+
+document.getElementById('projTitle').value = state.title || '';
+if(state.style) document.getElementById('projStyle').value = state.style;
+if(state.ratio) document.getElementById('projRatio').value = state.ratio;
+if(state.keys && state.keys.gemini){
+  document.getElementById('keyGemini').value = state.keys.gemini;
+}
+renderCast();
+renderScenesUI();
+</script>
+</body>
+</html>
