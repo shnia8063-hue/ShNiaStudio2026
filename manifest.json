@@ -1,0 +1,8 @@
+{
+  "name": "ShNia AI Movie Studio Ultra",
+  "short_name": "ShNia Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f071a",
+  "theme_color": "#1a0b2e"
+}
